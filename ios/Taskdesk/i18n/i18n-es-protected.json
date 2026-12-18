@@ -597,6 +597,7 @@
   "The sign-in names a token endpoint that is not an https address.": "El inicio de sesión indica un endpoint de token que no es una dirección https.",
   "The provider no longer accepts this sign-in (invalid_grant): sign the connector in again (Settings › Connectors).": "El proveedor ya no acepta este inicio de sesión (invalid_grant): vuelve a iniciar sesión en el conector (Ajustes › Conectores).",
   "The provider refused the refresh ({why}).": "El proveedor rechazó la renovación ({why}).",
+  "The provider had a temporary problem ({why}). Try again in a moment.": "El proveedor tuvo un problema temporal ({why}). Vuelve a intentarlo en un momento.",
   "The vault key does not fit this request.": "La clave de la bóveda no corresponde a esta solicitud.",
   "The target vault key does not fit this request.": "La clave de la bóveda de destino no corresponde a esta solicitud.",
   "{n} cards": "{n} tarjetas",

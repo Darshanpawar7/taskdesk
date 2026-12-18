@@ -252,6 +252,8 @@ targets:
         buildPhase: resources
       - path: ../web/quote.cases.json  # reply quotes, the same cases as web/quote.test.ts
         buildPhase: resources
+      - path: ../shared/oauth/tokenretry.cases.json  # when a token refresh is tried again (TokenRetry.swift), the same cases as kit/test/tokenretry.test.mjs
+        buildPhase: resources
       - path: ../web/chatscroll.cases.json  # the chat holds still while scrolled up, the same cases as web/chatscroll.test.ts
         buildPhase: resources
       - path: ../web/stack.cases.json  # the decision stack, the same cases as web/stack.test.ts

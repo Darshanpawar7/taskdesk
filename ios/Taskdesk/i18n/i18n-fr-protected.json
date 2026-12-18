@@ -597,6 +597,7 @@
   "The sign-in names a token endpoint that is not an https address.": "La connexion indique un point de terminaison de jeton qui n’est pas une adresse HTTPS.",
   "The provider no longer accepts this sign-in (invalid_grant): sign the connector in again (Settings › Connectors).": "Le fournisseur n’accepte plus cette connexion (invalid_grant) : reconnectez le connecteur (Paramètres › Connecteurs).",
   "The provider refused the refresh ({why}).": "Le fournisseur a refusé le renouvellement ({why}).",
+  "The provider had a temporary problem ({why}). Try again in a moment.": "Le fournisseur a eu un problème passager ({why}). Réessayez dans un instant.",
   "The vault key does not fit this request.": "La clé du coffre ne correspond pas à cette demande.",
   "The target vault key does not fit this request.": "La clé du coffre cible ne correspond pas à cette demande.",
   "{n} cards": "{n} cartes",
