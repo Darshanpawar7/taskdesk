@@ -52,6 +52,9 @@ enum Demo {
         /// `-demoIncoming <seconds>` with `-demoLong 1` (ChatHoldTests): the long chat gets new rows while it is open,
         /// one batch each time: when each comes in (first a tool step, then the agent's message, then a short one).
         var incoming: [Double] = []
+        /// Probe: `-demoBusy <seconds>`: the long chat's agent works that long, a tool row every 1.5 s.
+        var busyUntil = 0.0
+        var busyRowAt = 0.0
         var bugOffers = true
         /// Settings › Profile › Profile picture (the team flavour only: a shared server): an upload, with a GitHub picture
         /// to go back to (ProfilePictureRow).
@@ -171,6 +174,11 @@ enum Demo {
                 if wait > 0 { incoming = [now + wait * 1000, now + (wait + 4) * 1000, now + (wait + 8) * 1000] }
                 tasks.insert(["id": "t9", "title": "Write the v2.5 release notes", "cwd": Demo.dir + "web-app", "status": "input", "busy": false,
                               "updatedAt": now - 20_000, "preview": "That is the whole release, ready for a read."], at: 0)
+                let busy = UserDefaults.standard.double(forKey: "demoBusy")
+                if busy > 0 {
+                    busyUntil = now + busy * 1000
+                    tasks[0].merge(["busy": true, "status": "working", "now": "Reading files", "turnStartedAt": now]) { _, x in x }
+                }
                 let jobs = ["Check the invoices", "Answer the support mail", "Update the docs", "Review the pull request", "Plan the sprint"]
                 for i in 0 ..< 40 {
                     let id = "lt\(i)"
@@ -548,6 +556,13 @@ enum Demo {
 
     /// A task whose demo work is over comes back with a done card, as an agent would.
     private static func finishWork(_ s: State, _ now: Double) {
+        if s.busyUntil > now, now - s.busyRowAt >= 1500, let i = s.index("t9") {
+            s.busyRowAt = now
+            s.n += 1
+            s.events["t9", default: []].append(["id": "bz\(s.n)", "at": now, "kind": "tool", "name": "Read", "summary": "file\(s.n).swift",
+                                                  "args": #"{"file_path":"/home/alice/Source/web-app/file.swift"}"#, "result": "120 lines"])
+            s.tasks[i].merge(["updatedAt": now, "now": "Reading file\(s.n).swift"]) { _, x in x }
+        }
         while let at = s.incoming.first, at <= now {
             s.incoming.removeFirst()
             s.n += 1

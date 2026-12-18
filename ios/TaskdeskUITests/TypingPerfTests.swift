@@ -95,6 +95,20 @@ final class TypingPerfTests: XCTestCase {
         type(app, box, "long-paged")
     }
 
+    func test5LongBusy() {
+        // The agent works the whole time: a tool row every 1.5 s, the list changes, its text streams 10 times a second.
+        let app = launch(["-demoBusy", "300"])
+        let box = open(app, longTitle)
+        type(app, box, "long-busy", times: 4)
+    }
+
+    func test6LongBusyPaged() {
+        let app = launch(["-demoBusy", "300"])
+        let box = open(app, longTitle)
+        loadAllPages(app)
+        type(app, box, "long-busy-paged", times: 4)
+    }
+
     func test4LongIncoming() {
         // New rows at 25, 29 and 33 s after launch: while the person types.
         let app = launch(["-demoIncoming", "25"])

@@ -170,6 +170,17 @@ final class ChatModel: ObservableObject {
         draftBox.text = files.restore(draftBox.text, api: store.api)
         #if DEBUG
         if let t = UserDefaults.standard.string(forKey: "demoStreaming"), !t.isEmpty { AgentText.demo(taskId, t) }
+        if UserDefaults.standard.double(forKey: "demoBusy") > 0, taskId == "t9" {
+            Task { @MainActor in
+                var t = ""
+                for i in 0 ..< 900 {
+                    try? await Task.sleep(for: .milliseconds(100))
+                    t += "word\(i) "
+                    if i % 40 == 39 { t += "\n\n" }
+                    AgentText.demo(taskId, t)
+                }
+            }
+        }
         #endif
         seen = snapshot()
         deriveKey = key()
