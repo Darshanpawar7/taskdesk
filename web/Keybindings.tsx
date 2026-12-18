@@ -54,7 +54,7 @@ async function saveMap(next: CustomKeys, was: CustomKeys) {
   if (Object.keys(changes).length) await api.changeKeybindings(changes);
 }
 
-type Pending = { action: KeyAction; keys: string; taken: KeyAction[] };
+type Pending = { action: KeyAction; keys: string | null; taken: KeyAction[] };
 
 export function KeybindingsPage({ shown, flash, hints }: { shown: (a: KeyAction) => boolean; flash: (text: string) => void; hints?: ReactNode }) {
   const tr = useT();
@@ -209,7 +209,7 @@ export function KeybindingsPage({ shown, flash, hints }: { shown: (a: KeyAction)
                 {ask?.action.id === a.id && (
                   <div className="kb-ask" role="alert">
                     <I.warn aria-hidden />
-                    <span>{tr("{keys} is used by {names}.", { keys: keyText(ask.keys), names: ask.taken.map(label).join(", ") })}</span>
+                    <span>{tr("{keys} is used by {names}.", { keys: ask.keys === null ? keysLabel(ask.action.keys) : keyText(ask.keys), names: ask.taken.map(label).join(", ") })}</span>
                     <Button size="sm" variant="primary" onClick={() => (setAsk(null), void apply(ask.action, ask.keys, ask.taken))}>
                       {tr("Use it here")}
                     </Button>

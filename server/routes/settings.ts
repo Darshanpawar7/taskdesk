@@ -254,7 +254,7 @@ export function register(router: Router) {
           const agreed = ((body.take ?? []) as string[]).map(actionById).filter((b): b is KeyAction => !!b);
           const r = reassignKeys(a, keys, map, agreed);
           if (r.ask) {
-            const shown = normKeys(r.ask.keys) ?? r.ask.keys;
+            const shown = r.ask.keys === null ? a.keys.join(' or ') : (normKeys(r.ask.keys) ?? r.ask.keys);
             ask = { id: a.id, keys: shown, taken: r.ask.taken.map((b) => b.id), note: `Not changed: ${shown} is used by ${r.ask.taken.map((b) => b.label).join(', ')}. Ask before taking it over, then send again with take: ${JSON.stringify(r.ask.taken.map((b) => b.id))} (they keep another key of theirs, or none).` };
           } else map = r.next ?? map;
         }
