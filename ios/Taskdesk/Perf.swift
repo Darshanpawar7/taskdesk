@@ -222,3 +222,15 @@ final class PerfMetrics: NSObject, MXMetricManagerSubscriber {
         }
     }
 }
+
+
+/// Probe only (perf/typing-lag-probe): counts view body runs into the unified log, `-perfProbe 1`.
+enum PerfProbe {
+    static let on = UserDefaults.standard.bool(forKey: "perfProbe")
+    static let log = Logger(subsystem: "perfprobe", category: "body")
+    @inline(__always) static func hit(_ name: StaticString) -> Int {
+        if on { log.log("BODY \(name, privacy: .public)") }
+        return 0
+    }
+    @inline(__always) static func note(_ s: String) { if on { log.log("NOTE \(s, privacy: .public)") } }
+}

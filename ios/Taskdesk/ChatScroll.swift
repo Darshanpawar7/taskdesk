@@ -109,6 +109,7 @@ struct ChatFollow: ViewModifier {
         struct Bottom: Equatable { var at: Bool; var y: CGFloat }
 
         func body(content: Content) -> some View {
+            let _ = PerfProbe.hit("Follow18")
             content
                 .scrollPosition($position)
                 .defaultScrollAnchor(.bottom, for: .initialOffset)

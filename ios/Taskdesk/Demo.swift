@@ -141,7 +141,7 @@ enum Demo {
             if UserDefaults.standard.bool(forKey: "demoLong") {
                 let areas = ["billing", "search", "onboarding", "the API", "sign-in", "exports", "the mobile app", "settings"]
                 var long: [Obj] = [user("l0", "Write the release notes for v2.5 from the merged pull requests, one section per area.")]
-                for k in 0 ..< 16 {
+                for k in 0 ..< max(16, UserDefaults.standard.integer(forKey: "demoLongCount")) {
                     let area = areas[k % areas.count]
                     long.append(step("l\(k)r", "Read", #"{"file_path":"/home/alice/Source/web-app/CHANGELOG.md"}"#, "412 lines", summary: "CHANGELOG.md"))
                     long.append(step("l\(k)b", "Bash", "git log --oneline v2.4..HEAD -- \(area)",

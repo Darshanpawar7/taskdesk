@@ -188,6 +188,8 @@ struct TaskListView: View {
     private var todosTab: MainTab { .todos }
 
     var body: some View {
+        let _ = PerfProbe.hit("TaskListView")
+        let _ = { if PerfProbe.on { if #available(iOS 17.1, *) { Self._logChanges() } } }()
         withSheets
         // A tapped to-do reminder: the To-dos list.
         .onChange(of: push.openTodos, initial: true) { _, on in

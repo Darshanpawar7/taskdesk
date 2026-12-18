@@ -217,6 +217,7 @@ final class ChatModel: ObservableObject {
             let stepsChanged = s.me?.chatSteps != self.seen.me?.chatSteps
             let justStarted = self.seen.starting && !s.starting
             // The Store's own changes come animated (its publish); the chat follows them the same way.
+            PerfProbe.note("store seen changed=\(s != self.seen) key changed=\(k != self.deriveKey)")
             withAnimation(.snappy) {
                 if s != self.seen { self.seen = s }
                 if k != self.deriveKey { self.deriveKey = k; self.derive() }
@@ -270,6 +271,7 @@ final class ChatModel: ObservableObject {
     /// Works the derived values out again (one pass); publishes only when something changed.
     func derive() {
         let next = Perf.interval("chat derive") { compute() }
+        PerfProbe.note("derive changed=\(next != d)")
         if next != d { d = next }
     }
 

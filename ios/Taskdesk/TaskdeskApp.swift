@@ -155,6 +155,7 @@ struct RootView: View {
     }
 
     var body: some View {
+        let _ = PerfProbe.hit("RootView")
         Group {
             if paired { TaskListView().modifier(OnboardingGate(store: store)).modifier(BrandRevealGate(store: store)) } else { SetupWizardView() }
         }

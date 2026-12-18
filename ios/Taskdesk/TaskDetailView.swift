@@ -16,6 +16,7 @@ struct TaskDetailView: View {
     @EnvironmentObject var store: Store
 
     var body: some View {
+        let _ = PerfProbe.hit("TaskDetailView")
         TaskChat(taskId: taskId, store: store, close: close, next: next, openTask: openTask).equatable()
     }
 }
@@ -475,6 +476,8 @@ struct TaskChat: View {
         // The height the screen gives (below the navigation bar, above the keyboard), never what the content asks for:
         // measured on the whole screen with onGeometryChange (ChatLayout), not with a GeometryReader around it, which
         // built the whole chat again on every height change (each frame while the keyboard moves).
+        let _ = PerfProbe.hit("TaskChat")
+        let _ = { if PerfProbe.on { if #available(iOS 17.1, *) { Self._logChanges() } } }()
         let allRows = d.rows
         let findMatches = showFind ? ChatFind.matchingRowIds(in: allRows, query: findQuery) : []
         let activeFindId: String? = (showFind && findIndex >= 0 && findIndex < findMatches.count) ? findMatches[findIndex] : nil
@@ -700,7 +703,7 @@ struct TaskChat: View {
             }
             // The same width as the chat above it.
             .frame(maxWidth: Readable.width).frame(maxWidth: .infinity)
-            .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { layout.insetHeight = $0; updateCardInSight() }
+            .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { layout.insetHeight = $0; PerfProbe.note("insetHeight \($0)"); updateCardInSight() }
             .animation(.snappy, value: cardInSight)
             .animation(.snappy, value: focused)
             // Solid from the top of the dock down past the home indicator: no chat text shows between the cards,
@@ -2625,6 +2628,7 @@ struct EventView: View {
     var onSpeak: (() -> Void)? = nil
 
     var body: some View {
+        let _ = PerfProbe.hit("EventView")
         switch event.kind {
         case "user" where event.by == "system":
             if case .userMessage(let u) = event.item, let origin = u.origin {
@@ -3393,7 +3397,10 @@ extension View {
 struct DraftObserving<Content: View>: View {
     @ObservedObject var box: DraftBox
     @ViewBuilder var content: () -> Content
-    var body: some View { content() }
+    var body: some View {
+        let _ = PerfProbe.hit("Composer")
+        content()
+    }
 }
 
 enum Drafts {
