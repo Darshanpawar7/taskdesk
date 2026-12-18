@@ -1181,8 +1181,10 @@ data class KeybindingAction(
 @Serializable
 data class KeybindingAsk(
     val id: String = "",
+    /** The clashing key(s) to show; a reset keeps its target in [reset] (`keys: null` on the retry). */
     val keys: String = "",
     val taken: List<String> = emptyList(),
+    val reset: Boolean = false,
 )
 
 @Serializable

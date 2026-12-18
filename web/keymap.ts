@@ -224,11 +224,18 @@ export function withKeys(a: KeyAction, keys: string | null, map: CustomKeys = cu
 /** Settings asks again if a new action would lose a key. An action that no longer clashes keeps all its keys. */
 export function reassignKeys(a: KeyAction, keys: string | null, map: CustomKeys, confirmed: KeyAction[] = [], list: KeyAction[] = KEYMAP) {
   const reset = keys === null;
+  const byKey = reset ? a.keys.map((k) => [k, clashes(a, k, map, list)] as const) : [];
+  const clashing = byKey.filter(([, bs]) => bs.length > 0);
   const taken = reset
-    ? [...new Map(a.keys.flatMap((k) => clashes(a, k, map, list)).map((b) => [b.id, b])).values()]
+    ? [...new Map(clashing.flatMap(([, bs]) => bs).map((b) => [b.id, b])).values()]
     : keys ? clashes(a, keys, map, list) : [];
   const agreed = new Set(confirmed.map((b) => b.id));
-  if ((reset ? a.keys.length > 0 : !!keys) && taken.some((b) => !agreed.has(b.id))) return { ask: { action: a, keys, taken } };
+  if ((reset ? clashing.length > 0 : !!keys) && taken.some((b) => !agreed.has(b.id))) {
+    // Reset answers with the clashing default keys for the prompt, and `reset` so a phone or agent keeps `keys: null`
+    // when it answers (`ask.keys` is text to show, not a key assignment).
+    const shown = reset ? clashing.map(([k]) => normKeys(k) ?? k).join(' or ') : keys!;
+    return { ask: { action: a, keys: shown, reset, taken } };
+  }
 
   let next = withKeys(a, keys, map);
   if (reset) {

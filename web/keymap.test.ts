@@ -229,6 +229,8 @@ test("resetting an action to its default asks before taking a key another action
   assert.deepEqual(keysOf(palette, worked.next), []);
   const reset = reassignKeys(palette, null, worked.next);
   assert.ok(reset.ask, "reset must ask before taking the default key back");
+  assert.equal(reset.ask.reset, true);
+  assert.equal(reset.ask.keys, key, "the prompt names the clashing default key");
   assert.ok(reset.ask.taken.some((b) => b.id === search.id));
   const confirmed = reassignKeys(palette, null, worked.next, reset.ask.taken);
   assert.ok(confirmed.next);
