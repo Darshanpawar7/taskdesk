@@ -484,7 +484,7 @@ struct TaskChat: View {
         ScrollViewReader { proxy in
             ScrollView {
                 // A plain VStack: a LazyVStack with a bottom anchor drops rows and jumps while the keyboard or a card changes height.
-                VStack(alignment: .leading, spacing: 14) {
+                ProbeStack(lazy: PerfProbe.lazy) {
                     Color.clear.frame(height: 0).id("top")
                     if showSkeleton { ChatSkeleton().transition(.opacity) }
                     if showLoadFailed, let loadError {
@@ -677,7 +677,7 @@ struct TaskChat: View {
                 #endif
             }
         }
-        .safeAreaInset(edge: .bottom) {
+        .modifier(ProbeBottom(below: PerfProbe.below) {
             VStack(spacing: 6) {
                 if store.offline { OfflineNote().padding(.horizontal, 12).padding(.top, 6) }
                 // The agent's newest page, until it is opened here (#1413). Not while the keyboard is up: with it, the
@@ -712,7 +712,7 @@ struct TaskChat: View {
                 Palette.bg.ignoresSafeArea(edges: .bottom)
                     .overlay(alignment: .top) { Rectangle().fill(Palette.line).frame(height: 0.5) }
             }
-        }
+        })
         // The task's whole topic under the top bar (the bar itself has no room next to its buttons): one line, a tap
         // shows all of it.
         // iPad: files and pictures dragged in from another app (Files, Photos, Safari) attach to the reply, as a paste does.
@@ -3855,5 +3855,23 @@ private struct LinearIssuesSheet: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("Close")) { dismiss() } } }
         }
         .presentationDetents([.medium, .large])
+    }
+}
+
+
+/// Probe only: the chat's column lazy or plain, and the reply box in the chat's bottom safe area or below the chat.
+struct ProbeStack<C: View>: View {
+    let lazy: Bool
+    @ViewBuilder var content: () -> C
+    var body: some View {
+        if lazy { LazyVStack(alignment: .leading, spacing: 14, content: content) } else { VStack(alignment: .leading, spacing: 14, content: content) }
+    }
+}
+
+struct ProbeBottom<B: View>: ViewModifier {
+    let below: Bool
+    @ViewBuilder var bar: () -> B
+    func body(content: Content) -> some View {
+        if below { VStack(spacing: 0) { content; bar() } } else { content.safeAreaInset(edge: .bottom) { bar() } }
     }
 }

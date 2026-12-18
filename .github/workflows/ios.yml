@@ -197,7 +197,7 @@ jobs:
           start="$(date '+%Y-%m-%d %H:%M:%S')"
           set +e
           xcodebuild test-without-building -project Taskdesk.xcodeproj -scheme Taskdesk -destination "id=$DEV" -derivedDataPath build \
-            -only-testing:TaskdeskUITests/TypingPerfTests -testLanguage en -testRegion US -resultBundlePath "$RUNNER_TEMP/typing.xcresult" > "$RUNNER_TEMP/typing.log" 2>&1
+            -only-testing:TaskdeskUITests/TypingPerfTests/test1Short -only-testing:TaskdeskUITests/TypingPerfTests/test3LongPaged -only-testing:TaskdeskUITests/TypingPerfTests/test8PagedLazy -only-testing:TaskdeskUITests/TypingPerfTests/test9PagedBelow -only-testing:TaskdeskUITests/TypingPerfTests/test6LongBusyPaged -testLanguage en -testRegion US -resultBundlePath "$RUNNER_TEMP/typing.xcresult" > "$RUNNER_TEMP/typing.log" 2>&1
           code=$?
           set -e
           mkdir -p "$RUNNER_TEMP/probe"
@@ -210,19 +210,24 @@ jobs:
           { echo '```'; cat "$RUNNER_TEMP/probe/typing.txt" "$RUNNER_TEMP/probe/summary.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
       - name: Typing probe (Time Profiler)
-        timeout-minutes: 20
+        timeout-minutes: 30
         continue-on-error: true
         working-directory: ios
         run: |
           set +e
-          for t in test7LongBusyQuotes test6LongBusyPaged test3LongPaged test1Short; do
-            ( perl -e 'alarm 400; exec @ARGV' xcrun simctl spawn "$DEV" log stream --style compact --predicate 'subsystem == "perfprobe"' | grep -m1 "READY" > /dev/null
-              pid="$(pgrep -x Taskdesk | head -1)"
+          for t in test3LongPaged test1Short; do
+            ( perl -e 'alarm 900; exec @ARGV' xcrun simctl spawn "$DEV" log stream --style compact --predicate 'subsystem == "perfprobe"' | grep -m1 "READY" > /dev/null
+              pid="$( (pgrep -x Taskdesk; pgrep -x Dreamshift) | head -1)"
               echo "attach $t pid=$pid"
-              xcrun xctrace record --template 'Time Profiler' --device "$DEV" --attach "$pid" --time-limit 40s --output "$RUNNER_TEMP/probe/$t.trace" > "$RUNNER_TEMP/probe/$t.xctrace.log" 2>&1
-              echo "xctrace $t exit $?" ) &
+              xcrun xctrace record --template 'Time Profiler' --device "$DEV" --attach "$pid" --output "$RUNNER_TEMP/probe/$t.trace" > "$RUNNER_TEMP/probe/$t.xctrace.log" 2>&1 &
+              xp=$!
+              sleep 40
+              kill -INT $xp
+              for i in $(seq 1 120); do kill -0 $xp 2>/dev/null || break; sleep 1; done
+              kill -0 $xp 2>/dev/null && { echo "xctrace still running, killing"; kill -9 $xp; }
+              echo "xctrace $t done" ) &
             rec=$!
-            TEST_RUNNER_PROBE=0 TEST_RUNNER_WAIT=12 xcodebuild test-without-building -project Taskdesk.xcodeproj -scheme Taskdesk -destination "id=$DEV" -derivedDataPath build \
+            TEST_RUNNER_PROBE=0 TEST_RUNNER_WAIT=8 xcodebuild test-without-building -project Taskdesk.xcodeproj -scheme Taskdesk -destination "id=$DEV" -derivedDataPath build \
               -only-testing:TaskdeskUITests/TypingPerfTests/$t -testLanguage en -testRegion US > "$RUNNER_TEMP/probe/$t.test.log" 2>&1
             wait $rec
             grep -E "TYPING " "$RUNNER_TEMP/probe/$t.test.log"

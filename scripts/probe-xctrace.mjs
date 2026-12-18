@@ -34,7 +34,7 @@ while ((m = tag.exec(xml))) {
       const w = row.weight / 1e6; // ms
       total.all += w;
       add(threads, row.thread ?? '?', w);
-      if (!/Main Thread/.test(row.thread ?? '') || !/Taskdesk/.test(row.thread ?? '')) continue;
+      if (!/Main Thread/.test(row.thread ?? '') || !/Taskdesk|Dreamshift/.test(row.thread ?? '')) continue;
       total.main += w;
       const fr = row.frames ?? [];
       if (fr.length) add(self, frameName[fr[0]], w);

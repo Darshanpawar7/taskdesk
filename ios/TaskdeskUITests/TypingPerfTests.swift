@@ -116,6 +116,20 @@ final class TypingPerfTests: XCTestCase {
         type(app, box, "long-busy-quotes", times: 4)
     }
 
+    func test8PagedLazy() {
+        let app = launch(["-probeLazy", "1"])
+        let box = open(app, longTitle)
+        loadAllPages(app)
+        type(app, box, "paged-lazy")
+    }
+
+    func test9PagedBelow() {
+        let app = launch(["-probeBelow", "1"])
+        let box = open(app, longTitle)
+        loadAllPages(app)
+        type(app, box, "paged-below")
+    }
+
     func test4LongIncoming() {
         // New rows at 25, 29 and 33 s after launch: while the person types.
         let app = launch(["-demoIncoming", "25"])
