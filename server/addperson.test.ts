@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkNewPerson, checkRemove, checkRoleChange, freeId, idFromName, parseAddStatus } from './addperson.ts';
+import { checkNewPerson, checkRemove, checkRoleChange, freeId, idFromName, parseAddStatus, removedIds } from './addperson.ts';
 
 const people = [{ id: 'tim', name: 'Tim' }, { id: 'ana', name: 'Ana' }];
 
@@ -101,7 +101,7 @@ function run(req: unknown, opts: { mesh?: boolean; addFails?: boolean; gatewayFa
   fs.writeFileSync(path.join(data, 'people', 'request.json'), typeof req === 'string' ? req : JSON.stringify(req));
   const r = spawnSync('bash', [SCRIPT, data], {
     encoding: 'utf8',
-    env: { ...process.env, TASKDESK_PEOPLE_TEST: '1', TASKDESK_PEOPLE_STATE: state, TASKDESK_PEOPLE_ADD: add, TASKDESK_PEOPLE_INSTALL: install, TASKDESK_PEOPLE_GATEWAY: gateway, TASKDESK_PEOPLE_MESH: mesh, TASKDESK_PEOPLE_ENV: env, TASKDESK_PEOPLE_HOME: path.join(dir, 'home') },
+    env: { ...process.env, TASKDESK_PEOPLE_TEST: '1', TASKDESK_PEOPLE_STATE: state, TASKDESK_PEOPLE_ADD: add, TASKDESK_PEOPLE_INSTALL: install, TASKDESK_PEOPLE_GATEWAY: gateway, TASKDESK_PEOPLE_MESH: mesh, TASKDESK_PEOPLE_ENV: env, TASKDESK_PEOPLE_HOME: path.join(dir, 'home'), TASKDESK_PEOPLE_ACCOUNTS: path.join(dir, 'accounts') },
   });
   const read = (f: string) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
   const status = fs.existsSync(path.join(state, 'status.json')) ? JSON.parse(read(path.join(state, 'status.json'))) : null;
@@ -192,6 +192,16 @@ test('parseAddStatus: the step only while running, and only a known one', () => 
   assert.equal(parseAddStatus(JSON.stringify({ state: 'done', step: 'invite' })).step, undefined);
 });
 
+test('removedIds: a removed person\'s id stays taken by their chats, data, keys or accounts after their home is gone', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'td-used-'));
+  const dirs = { homes: path.join(dir, 'home'), accounts: path.join(dir, 'accounts'), folders: [path.join(dir, 'people'), path.join(dir, 'keys')] };
+  for (const d of ['home/td-alice', 'home/td-old', 'people/ana', 'people/alice', 'keys/kai', 'accounts/td-ana-2']) fs.mkdirSync(path.join(dir, d), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'people', 'request.json'), '{}');
+  assert.deepEqual(removedIds(new Set(['alice']), ['alice', 'lea', null], '', dirs).map((p) => p.id).sort(), ['ana', 'kai', 'lea', 'old']);
+  const r = checkNewPerson({ name: 'Ana' }, removedIds(new Set(), [], 'ana', dirs), true, 'r1');
+  assert.equal(r.ok && r.request.id, 'ana-3');
+});
+
 test('parseAddStatus: the kind of the last run', () => {
   assert.equal(parseAddStatus(JSON.stringify({ kind: 'remove', state: 'done' })).kind, 'remove');
   assert.equal(parseAddStatus(JSON.stringify({ kind: 'add', state: 'done' })).kind, 'add');
@@ -220,7 +230,7 @@ function runRemove(req: unknown, opts: { people?: unknown; allow?: string; remov
   fs.writeFileSync(path.join(data, 'people', 'request.json'), JSON.stringify(req));
   const r = spawnSync('bash', [SCRIPT, data], {
     encoding: 'utf8',
-    env: { ...process.env, TASKDESK_PEOPLE_TEST: '1', TASKDESK_PEOPLE_STATE: state, TASKDESK_PEOPLE_REMOVE: remove, TASKDESK_PEOPLE_ADD: add, TASKDESK_PEOPLE_ALLOW: allow, TASKDESK_PEOPLE_ENV: env, TASKDESK_PEOPLE_HOME: path.join(dir, 'home') },
+    env: { ...process.env, TASKDESK_PEOPLE_TEST: '1', TASKDESK_PEOPLE_STATE: state, TASKDESK_PEOPLE_REMOVE: remove, TASKDESK_PEOPLE_ADD: add, TASKDESK_PEOPLE_ALLOW: allow, TASKDESK_PEOPLE_ENV: env, TASKDESK_PEOPLE_HOME: path.join(dir, 'home'), TASKDESK_PEOPLE_ACCOUNTS: path.join(dir, 'accounts') },
   });
   const read = (f: string) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
   const status = fs.existsSync(path.join(state, 'status.json')) ? JSON.parse(read(path.join(state, 'status.json'))) : null;

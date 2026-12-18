@@ -11,15 +11,14 @@
 //   DELETE /api/people-admin/:id → { id, name, rid?, stopped, paused, devices, note? }  remove from the server
 //                                   (never yourself, never the last admin; removeperson.ts says what goes and stays)
 import crypto from 'node:crypto';
-import fs from 'node:fs';
 import type { Router } from './router.ts';
 import { json, readBody, route } from './router.ts';
 import { isAdmin } from '../authz.ts';
 import { getPerson, isMultiplayer, listPeople, setAdmin } from '../people.ts';
 import { inviteCode, meshConfig, peopleWithDevices } from '../mesh.ts';
-import { addStatus, checkNewPerson, checkRemove, checkRoleChange, writeRequest, type AddStep } from '../addperson.ts';
+import { addStatus, checkNewPerson, checkRemove, checkRoleChange, idFromName, removedIds, writeRequest, type AddStep } from '../addperson.ts';
 import { removePerson } from '../removeperson.ts';
-import { broadcast } from '../store.ts';
+import { broadcast, listTasks } from '../store.ts';
 import { dropInvited, invitedList, isInvited, noteInvited, setInviteCode, syncAddStatus } from '../invites.ts';
 
 /** One row of the Team page. */
@@ -32,22 +31,6 @@ async function noteDevices(mesh: boolean): Promise<void> {
   if (!mesh || !inv.length) return;
   const joined = await peopleWithDevices().catch(() => new Set<string>());
   for (const id of inv) if (joined.has(id)) dropInvited(id);
-}
-
-/** The ids of people removed earlier whose home stays as an archive (/home/td-<id>, scripts/remove-person.sh): a new
- *  person never gets one of them (and so never the files in it); "Ana" then becomes ana-2. Taken ids only, no name. */
-function archivedIds(): { id: string; name: string }[] {
-  const now = new Set(listPeople().map((p) => p.id));
-  let homes: string[] = [];
-  try {
-    homes = fs.readdirSync(process.env.TASKDESK_PEOPLE_HOME ?? '/home');
-  } catch {
-    /* no homes to read */
-  }
-  return homes.flatMap((h) => {
-    const id = /^td-([a-z][a-z0-9-]{0,29})$/.exec(h)?.[1];
-    return id && !now.has(id) ? [{ id, name: '' }] : [];
-  });
 }
 
 export function register(router: Router) {
@@ -140,7 +123,7 @@ export function register(router: Router) {
       const checked = checkNewPerson(
         { name: String(body.name ?? ''), admin: body.admin === true },
         // Also the people still being set up (not in people.json yet): never the same id or name twice.
-        [...listPeople().map((p) => ({ id: p.id, name: p.name })), ...Object.entries(invitedList()).filter(([id]) => !getPerson(id)).map(([id, e]) => ({ id, name: e.name })), ...archivedIds()],
+        [...listPeople().map((p) => ({ id: p.id, name: p.name })), ...Object.entries(invitedList()).filter(([id]) => !getPerson(id)).map(([id, e]) => ({ id, name: e.name })), ...removedIds(new Set(listPeople().map((p) => p.id)), listTasks().map((t) => t.owner), idFromName(String(body.name ?? '')))],
         mesh,
         rid,
       );

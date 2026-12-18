@@ -25,6 +25,7 @@ import { spellLetters } from '../kit/lib/letters.mjs';
 import { meshLogin } from './mesh.ts';
 import { cleanName, nameFree, type PersonId } from './people.ts';
 import { DATA_DIR } from './store.ts';
+import { secretsDir } from './tokenstore.ts';
 import { canonicalLink } from '../web/deeplink.ts';
 
 export const PEOPLE_STATUS = process.env.TASKDESK_PEOPLE_STATUS ?? '/var/lib/taskdesk-people/status.json';
@@ -103,6 +104,44 @@ export function checkNewPerson(
   const id = freeId(base, existing.map((p) => p.id));
   if (!id || !ID.test(id)) return { ok: false, error: 'Dreamshift could not make an id from this name. Use a simpler name.' };
   return { ok: true, request: { rid, id, name, login: meshLogin(id), admin: input.admin === true, mesh } };
+}
+
+/** Where a person's things stay after they are removed: folders whose entries are person ids (their data, keys,
+ *  passwords, uploads, messenger links), their homes (td-<id>) and root's accounts folder, which the service may only
+ *  ask for one name (0711). */
+function personDirs() {
+  const keys = secretsDir();
+  let channels: string[] = [];
+  try {
+    channels = fs.readdirSync(path.join(DATA_DIR, 'channels')).map((c) => path.join(DATA_DIR, 'channels', c));
+  } catch {
+    /* no messenger links */
+  }
+  const folders = [PEOPLE_DIR, path.join(DATA_DIR, 'passwords'), path.join(DATA_DIR, 'uploads', 'people'), path.join(keys, 'providers'), path.join(keys, 'onepassword'), ...channels];
+  return { homes: process.env.TASKDESK_PEOPLE_HOME ?? '/home', accounts: '/var/lib/taskdesk-accounts', folders };
+}
+
+/** The ids of people removed earlier: a new person never gets one of them, so never what is left of theirs ("Ana" then
+ *  becomes ana-2). Their home (/home/td-<id>, kept as an archive by scripts/remove-person.sh) may be gone (an admin's
+ *  userdel -r) while their chats and the rest stay. `base`: the id a new name starts from (idFromName), for the
+ *  accounts folder. Taken ids only, no name. scripts/server/people-request.sh checks again as root. */
+export function removedIds(now: Set<string>, owners: Iterable<string | null | undefined>, base = '', dirs = personDirs()): { id: string; name: string }[] {
+  const ids = new Set<string>();
+  for (const o of owners) if (o) ids.add(o);
+  for (const [dir, prefix] of [[dirs.homes, 'td-'] as const, ...dirs.folders.map((d) => [d, ''] as const)]) {
+    let names: string[] = [];
+    try {
+      names = fs.readdirSync(dir);
+    } catch {
+      /* nothing to read */
+    }
+    for (const n of names) if (n.startsWith(prefix)) ids.add(n.slice(prefix.length));
+  }
+  for (let i = 1; base && i < 100; i++) {
+    const id = i === 1 ? base : `${base}-${i}`;
+    if (fs.existsSync(path.join(dirs.accounts, `td-${id}`))) ids.add(id);
+  }
+  return [...ids].filter((id) => ID.test(id) && !now.has(id)).map((id) => ({ id, name: '' }));
 }
 
 export type AddState = 'running' | 'done' | 'failed';
