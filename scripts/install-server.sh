@@ -513,6 +513,8 @@ if [ "${TASKDESK_COMPAT_TODAY:-$(date -u +%Y%m%d)}" -le 20270630 ]; then
 elif [ "$(readlink /usr/local/bin/taskdesk 2>/dev/null)" = "$KIT_DIR/bin/taskdesk" ]; then
   rm -f /usr/local/bin/taskdesk
 fi
+gw_unit_changed=0
+cmp -s "$APP/deploy/taskdesk-gateway@.service" /etc/systemd/system/taskdesk-gateway@.service || gw_unit_changed=1
 install -m 0644 "$APP/deploy/taskdesk-gateway@.service" /etc/systemd/system/taskdesk-gateway@.service
 # Heavy-job slots (server/heavy.ts, kit/bin/heavy-slot): one folder every person's user can lock in, made again at
 # every boot. Sticky, and root makes the slot files (people only open them to read, for flock), so no user can plant a
@@ -546,8 +548,8 @@ if systemd_up; then
     && [ ! -f "$DATA/people.json" ]; then
     "$APP/scripts/person-gateway.sh" "$USER_NAME" || warn "Dreamshift for $USER_NAME: see above"
   fi
-  # New kit code: the running gateways load it with a restart (a few seconds without connectors).
-  if [ "$kit_changes" != 0 ]; then
+  # New kit code or a new unit: the running gateways load it with a restart (a few seconds without connectors).
+  if [ "$kit_changes" != 0 ] || [ "$gw_unit_changed" = 1 ]; then
     for gu in $(systemctl list-units --plain --no-legend --state=active 'taskdesk-gateway@*' | awk '{print $1}'); do
       systemctl restart "$gu" && ok "$gu restarted (new kit)"
     done

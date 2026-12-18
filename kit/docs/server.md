@@ -99,7 +99,7 @@ On a single-person server the agents run as the service's own user `taskdesk` an
 | HTTP with a key (Linear, GitHub) | passed through, headers filled in from the person's keys |
 | HTTP with a login (Notion, Vercel, Stripe, Canva, Lovable, Supabase, Qonto …) | passed through with the server's login; renewed by the gateway only (a rotated refresh token is saved at once); a login the service refuses comes back as an error naming `taskdesk gateway login`, never as a 401 (that would start a login against the gateway) |
 
-**Port:** `--port`, else `TASKDESK_KIT_GATEWAY_PORT` (e.g. in `~/.config/taskdesk/gateway.env`, which the template unit reads), else `port` in `~/.config/taskdesk/gateway.json`, else 7391.
+**Port:** `--port`, else `TASKDESK_KIT_GATEWAY_PORT` (e.g. in `~/.config/taskdesk/gateway.env`, which the gateway reads itself, as the person), else `port` in `~/.config/taskdesk/gateway.json`, else 7391.
 
 **Access:** it listens on `127.0.0.1` only, never on a network address; check with `ss -ltn 'sport = :<port>'`. A computer reaches it through Dreamshift itself, over the desktop app's proxy on the Dreamshift network: `http://127.0.0.1:<the desktop app's proxy port>/gateway/u/<person>/…` (`server/gatewayroute.ts` forwards only `/u/<person>/connectors` and `/u/<person>/mcp/<name>`, only for the person the request comes from, to their port in `people.json`, or `TASKDESK_KIT_GATEWAY_PORT`/7391 on a server of one person). Every request needs `Authorization: Bearer <that person's TASKDESK_KIT_GATEWAY_TOKEN>`; a wrong key, an unknown person and a wrong path all get the same 403. `/health` answers without a key and says nothing else.
 

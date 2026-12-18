@@ -35,7 +35,7 @@ export const gatewayConfig = () => readJson(GATEWAY_FILE, null)
 /** The person this Linux user is (gateway.json), else null (no gateway set up for this user). */
 export const ownPerson = () => (validPerson(gatewayConfig()?.person) ? gatewayConfig().person : null)
 export const validPort = p => Number.isInteger(p) && p >= 1024 && p <= 65535
-/** TASKDESK_KIT_GATEWAY_PORT from gateway.env (what the template unit reads), so the CLI sees the same port. */
+/** TASKDESK_KIT_GATEWAY_PORT from gateway.env, read as this user (the template unit does not load it: systemd would read it as root). */
 export function envFilePort(file = path.join(CONFIG_DIR, 'gateway.env')) {
   try {
     return fs.readFileSync(file, 'utf8').match(/^\s*TASKDESK_KIT_GATEWAY_PORT\s*=\s*"?(\d+)"?\s*$/m)?.[1]
