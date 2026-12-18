@@ -83,6 +83,16 @@ final class MessageActionsTests: XCTestCase {
         XCTAssertEqual(ChatLinks.extract(evs).map(\.url), ["http://localhost:5173"])
     }
 
+    /// A bracket is part of a link only in pairs, as in the chat (web/panellinks.test.ts).
+    func testChatLinksKeepPairedBrackets() {
+        let evs = [ChatEvent(id: "a1", at: 1, kind: "assistant", text: "See https://en.wikipedia.org/wiki/Mercury_(planet), [Venus](https://en.wikipedia.org/wiki/Venus_(planet)) and (https://example.com/docs).")]
+        XCTAssertEqual(ChatLinks.extract(evs).map(\.url), [
+            "https://en.wikipedia.org/wiki/Mercury_(planet)",
+            "https://en.wikipedia.org/wiki/Venus_(planet)",
+            "https://example.com/docs",
+        ])
+    }
+
 
     func testQueuedEditRestoreExtractsQuoteAndBody() {
         let evs = [

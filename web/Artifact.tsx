@@ -15,7 +15,7 @@ import { isServerMode, linkTarget } from "./mode.ts";
 import { openExternal, openLink, PREVIEW_OK, previewNavKey, safeHref } from "./links.ts";
 import { previewUrlHere } from "./netlinks.ts";
 import { canonicalLink } from "./deeplink.ts";
-import { trimLinkEnd } from "./panellinks.ts";
+import { trimLinkEnd, URL_RE } from "./panellinks.ts";
 import { readWidgetMsg } from "./widget.ts";
 import { canCapture, FrameHost, framePlace, frameShot, frameSrc, frameViewShot, isFilePreview, isWidgetPreview, shownAddress } from "./framehost.ts";
 import { attachShot, flashNote, shotName } from "./shot.ts";
@@ -104,8 +104,6 @@ function ChromeSignIn({ onDone }: { onDone: (profile: string) => void }) {
 
 const ARTIFACT_RE =
   /^https:\/\/(?:claude\.ai\/(?:artifact|artifacts|public\/artifacts)\/|(?:[\w-]+\.)?claude\.site\/artifacts?\/)[\w-]+/i;
-const URL_RE =
-  /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s)<>"'`\]]+)/g;
 
 export const isArtifact = (url: string) => ARTIFACT_RE.test(url);
 
