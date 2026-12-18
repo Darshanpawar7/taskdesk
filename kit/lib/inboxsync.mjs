@@ -1473,15 +1473,18 @@ export async function searchMail(a, { fetcher = fetch, dir = CONFIG_DIR, clock =
       const l = await get(`/threads?maxResults=${SEARCH_MAX}&q=${encodeURIComponent(q)}`, GMAIL_COST.list)
       const ids = (l.threads ?? []).map(t => t.id).filter(Boolean).slice(0, SEARCH_MAX)
       const meta = '&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date'
+      let error
       const hits = await inBatches(ids, 5, async id => {
         try {
           return gmailHit(await get(`/threads/${encodeURIComponent(id)}?format=metadata${meta}`, GMAIL_COST.thread), me)
         } catch (e) {
-          if (e.status === 404 || e.limited) return null
-          throw e
+          if (e.status === 404) return null
+          if (!e.limited) throw e
+          error ??= e.message.slice(0, 300)
+          return null
         }
       })
-      return { ok: true, hits: hits.filter(Boolean) }
+      return { ok: !error, hits: hits.filter(Boolean), ...(error ? { error } : {}) }
     }
     const token = slackToken(c)
     const r = await slackCall(fetcher, token, 'search.messages', { query: q, sort: 'timestamp', sort_dir: 'desc', count: SEARCH_MAX })

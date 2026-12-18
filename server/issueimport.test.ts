@@ -14,7 +14,7 @@ process.env.LINEAR_API_KEY = 'lin_test';
 fs.mkdirSync(path.join(dir, 'data'), { recursive: true });
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-const { importLinear, fromGithub, priorityFromLabels, parseCsv, fromCsv, csvDate, dayFirstDates, csvStatus, csvPriority, importCsv, previewCsv, keyFrom } = await import('./issueimport.ts');
+const { importLinear, fromGithub, priorityFromLabels, parseCsv, fromCsv, listCell, csvDate, dayFirstDates, csvStatus, csvPriority, importCsv, previewCsv, keyFrom } = await import('./issueimport.ts');
 const issues = await import('./issues.ts');
 const { saveSettings } = await import('./settings.ts');
 
@@ -167,6 +167,12 @@ test('CSV: separators, quotes, the columns of Jira, Asana and Trello, dates and 
   assert.deepEqual(['2026-12-16', '16/Dec/26 10:00 AM', '12/16/2026', '16.12.2026', 'Dec 16, 2026', 'soon'].map((d) => csvDate(d)), ['2026-12-16', '2026-12-16', '2026-12-16', '2026-12-16', '2026-12-16', null]);
   // Day first (UK, Europe, India): a column decides it by a first number over 12, as a spreadsheet does.
   assert.equal(csvDate('16/12/2026', true), '2026-12-16');
+  assert.deepEqual(
+    ['2027-02-29', '04/31/2027', '31.04.2027', '30/Feb/27', '1900-02-29'].map((d) => csvDate(d)),
+    [null, null, null, null, null],
+  );
+  assert.equal(csvDate('29/Feb/28'), '2028-02-29');
+  assert.equal(csvDate('2000-02-29'), '2000-02-29');
   assert.equal(dayFirstDates(['', '05/01/2026', '16/12/2026']), true);
   assert.equal(dayFirstDates(['05/01/2026', '12/16/2026']), false, 'US');
   assert.equal(dayFirstDates(['05/01/2026', '06/02/2026']), false, 'nothing tells: US, as before');
@@ -216,6 +222,18 @@ test('CSV import: a ClickUp date is the day the person set, also on a server in 
   assert.equal(previewCsv(csv, 'clickup.csv', null).sample[0].due, '2026-12-16', 'the preview');
   importCsv(null, csv, 'clickup.csv');
   assert.equal(issues.listIssues(null).issues.find((i) => i.text === 'Pay the rent')!.due, '2026-12-16', 'the to-do');
+});
+
+test('CSV import: ClickUp writes Assignees and Tags as [a,b]: the brackets are not part of a tag or a name', () => {
+  assert.deepEqual(['[bug, urgent]', ' [Ada Lovelace] ', '[]', 'bug, urgent', '[WIP] docs', '['].map(listCell), ['bug, urgent', 'Ada Lovelace', '', 'bug, urgent', '[WIP] docs', '[']);
+  const csv = 'Task ID,Task Name,Assignees,Tags,Status\n86abc,Write report,"[Ada Lovelace,Bob Marsh]","[bug, urgent]",to do\n86abd,Nobody has this,[],[],to do\n86abe,One of each,[Bob Marsh],[docs],to do\n';
+  // On a shared server a name matches the person; alone, anyone named is "me".
+  const people: Record<string, string> = { 'ada lovelace': 'ada', 'bob marsh': 'bob' };
+  const shared = (cell: string) => cell.split(/[,;]/).map((x) => people[x.trim().toLowerCase()]).find(Boolean) ?? null;
+  const rows = (personOf?: (cell: string) => string | null) => fromCsv(parseCsv(csv), 'clickup.csv', personOf).items.map((i) => [i.labels, i.assignee, i.status]);
+  assert.deepEqual(rows(shared), [[['bug', 'urgent'], 'ada', 'todo'], [[], null, 'backlog'], [['docs'], 'bob', 'todo']]);
+  // Nobody assigned ("[]") is nobody alone too: the to-do waits in the backlog, it is not mine.
+  assert.deepEqual(rows(), [[['bug', 'urgent'], 'me', 'todo'], [[], null, 'backlog'], [['docs'], 'me', 'todo']]);
 });
 
 test('GitHub: the repository picker lists every page, not only the first 100', async () => {
