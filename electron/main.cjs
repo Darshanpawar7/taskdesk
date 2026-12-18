@@ -2298,7 +2298,7 @@ async function confirmJoin(code, { expect = '' } = {}) {
     type: 'question',
     // A short question and button; the server's address stays in the detail, so a strange invite link still shows.
     message: L('Join your Dreamshift network?'),
-    detail: `${L('Server: {host}', { host })}\n\n${expect ? `${expect}\n\n` : ''}${current && current !== host ? L("This computer connects to that server's Dreamshift network, and Dreamshift opens on it instead of {current}.", { current }) : L("This computer connects to that server's Dreamshift network, and Dreamshift opens on it.")} ${L('Only connect to a server you set up yourself, with an invite link you made in Settings › Environments › Dreamshift network or a setup you started.')}`,
+    detail: `${L('Server: {host}', { host })}\n\n${expect ? `${expect}\n\n` : ''}${current && current !== host ? L("This computer connects to that server's Dreamshift network, and Dreamshift opens on it instead of {current}.", { current }) : L("This computer connects to that server's Dreamshift network, and Dreamshift opens on it.")} ${L('Only connect to a server you set up yourself, with an invite link you made in Settings › Environments › Add › Add computer or a setup you started.')}`,
     buttons: [L('Join Dreamshift Network'), L('Cancel')],
     defaultId: 0,
     cancelId: 1,
@@ -2362,7 +2362,7 @@ function changeServer() {
   showingOffline = false;
   showOffline({
     ...connect.pageState({ url: URL, reason: { kind: 'starting' }, mac: MAC, selfService: SELF_SERVICE, changing: true }),
-    body: L('Paste the invite link of your Dreamshift server (taskdesk://join?…): the one its setup gave you, or a new one from Settings › Environments › Dreamshift network. Dreamshift starts again on it.'),
+    body: L('Paste the invite link of your Dreamshift server (taskdesk://join?…): the one its setup gave you, or a new one from Settings › Environments › Add › Add computer. Dreamshift starts again on it.'),
   });
 }
 

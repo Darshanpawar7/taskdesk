@@ -34,7 +34,7 @@ data class Pairing(val host: String, val port: Int, val token: String, val mesh:
         val demo = Pairing(Demo.HOST, DEFAULT_PORT, "demo")
 
         /** What a scanned or pasted old pairing link (`isOldCode`) and an old saved pairing (`Pairing.isOld`) say. */
-        val OLD_CODE: String get() = tr("This is an old Tailscale code. Dreamshift now connects through the Dreamshift network: make a phone code in Settings › Environments › Dreamshift network on a device that is in already.")
+        val OLD_CODE: String get() = tr("This is an old Tailscale code. Dreamshift now connects through the Dreamshift network: make a phone code in Settings › Environments › Add › Add phone on a device that is in already.")
 
         /** A `taskdesk://pair?…` link of older servers (a pairing over Tailscale): no longer accepted (`OLD_CODE`). */
         fun isOldCode(link: String): Boolean {
@@ -44,7 +44,7 @@ data class Pairing(val host: String, val port: Int, val token: String, val mesh:
 
         /**
          * taskdesk://join?control=https://…&target=<name>:<port>&key=…[&token=…] (docs/mesh.md, docs/phone-setup.md): the
-         * server's own network. With `token` (Settings › Environments › Dreamshift network › Add a phone) the target
+         * server's own network. With `token` (Settings › Environments › Add › Add phone) the target
          * is the phone listener and the pairing is complete. Without it (a computer's join code: a new server's setup
          * code, Add a computer) the target is the web UI (port 80): the phone joins there and asks for its own token
          * (`POST /api/mobile/token`, `Join.needsToken`, Store.join). The key joins this phone's node once; it is never
@@ -116,7 +116,7 @@ data class Pairing(val host: String, val port: Int, val token: String, val mesh:
 
 /**
  * A phone code typed by hand (web/paircode.ts, the same rules and cases: web/paircode.cases.json, PairCodeTest): the
- * server's address and a 12-sign code from Add phone (Settings › Environments › Dreamshift network, ⇧I) for when the
+ * server's address and a 12-sign code from Add phone (Settings › Environments › Add › Add phone, ⇧I) for when the
  * camera cannot scan. The phone asks the server's public sign-in address for the invite link behind the code
  * (`GET /pair/<code>`, server/paircodes.ts) and pairs with it like with a scanned one (Store.pair).
  */

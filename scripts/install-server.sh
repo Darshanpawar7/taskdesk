@@ -988,7 +988,7 @@ cat <<STEPS
        sudo -u $USER_NAME -H gh auth login
   4. Check everything:
        sudo $APP/scripts/doctor-server.sh
-  5. Optional, the phone app for iPhone or Android: make a phone code in Settings › Environments › Dreamshift network on a
+  5. Optional, the phone app for iPhone or Android: make a phone code in Settings › Environments › Add › Add phone on a
      device that is in already.
   6. The server browser is on: open Dreamshift, press ⇧B (live view) and sign in where the agents need a login.
      Passkey sites: sign in on your computer's Dreamshift Chrome and use "Send login to server" there (SETUP.md).

@@ -360,7 +360,7 @@
   "This page is on your Dreamshift server. Open it in the desktop app or in a browser on the server's network.": "Cette page se trouve sur votre serveur Dreamshift. Ouvrez-la dans l’application de bureau ou dans un navigateur sur le réseau du serveur.",
   "Not a Dreamshift network invite link.": "Ce n’est pas un lien d’invitation du réseau Dreamshift.",
   "Cannot connect to the Dreamshift network: {error}": "Impossible de se connecter au réseau Dreamshift : {error}",
-  "{error} Invite links work once and for 30 minutes: make a new one in Settings › Environments › Dreamshift network › Add a phone.": "{error} Les liens d’invitation sont à usage unique et valables 30 minutes : créez-en un nouveau dans Paramètres › Environnements › Réseau Dreamshift › Ajouter un téléphone.",
+  "{error} Invite links work once and for 30 minutes: make a new one in Settings › Environments › Add › Add phone.": "{error} Les liens d’invitation sont à usage unique et valables 30 minutes : créez-en un nouveau dans Paramètres › Environnements › Ajouter › Ajouter un téléphone.",
   "Could not connect": "Connexion impossible",
   "The phone's language": "Langue du téléphone",
   "Open Dreamshift › Settings › Passwords and keys and set up website logins first.": "Ouvrez Dreamshift › Paramètres › Mots de passe et clés et configurez d’abord les identifiants de sites web.",

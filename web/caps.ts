@@ -21,7 +21,7 @@ export type ServerCaps = {
   incognito: boolean;
   /** Bots for this person (feature flag, server/bots.ts botsOn). An older server has none. */
   bots: boolean;
-  /** The Dreamshift network is set up on the server (Settings › Environments › Dreamshift network). An older server: none. */
+  /** The Dreamshift network is set up on the server (Settings › Environments › Add). An older server: none. */
   mesh?: boolean;
 };
 
@@ -88,7 +88,7 @@ export type Feature =
   | 'logins' // connector logins (⇧M): multiplayer
   | 'passwords' // Settings › Passwords and keys (N, I): a server
   | 'memory' // Memory (Settings › Memory)
-  | 'mesh'; // Settings › Environments › Dreamshift network (C, P): the server runs it
+  | 'mesh'; // Settings › Environments › Add (C, P): the server runs it
 
 export function has(f: Feature, c: Caps): boolean {
   switch (f) {

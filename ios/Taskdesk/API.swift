@@ -1282,7 +1282,7 @@ struct Pairing: Equatable {
     }
     /// What a scanned or pasted old pairing link (`taskdesk://pair?host=…`) and an old saved pairing say.
     static var oldCodeText: String {
-        tr("This is an old Tailscale code. Dreamshift now connects through the Dreamshift network: make a phone code in Settings › Environments › Dreamshift network on a device that is in already.")
+        tr("This is an old Tailscale code. Dreamshift now connects through the Dreamshift network: make a phone code in Settings › Environments › Add › Add phone on a device that is in already.")
     }
     /// A `taskdesk://pair?…` link of older servers (a pairing over Tailscale): no longer accepted (`oldCodeText`).
     /// `dreamshift://` is the same link (DeepLink).
@@ -1327,7 +1327,7 @@ struct Pairing: Equatable {
     }
 
     /// taskdesk://join?control=https://…&target=<name>:5272&key=…&token=… (the Dreamshift network: Settings ›
-    /// Dreamshift network › Add a phone; server/routes/mesh.ts), or a computer's join code without `token` (a new
+    /// Environments › Add › Add phone; server/routes/mesh.ts), or a computer's join code without `token` (a new
     /// server's setup code, Add a computer): `needsToken`, the phone asks for its token after the join (Store.join,
     /// docs/phone-setup.md "The join with a computer's code").
     static func from(url: URL) -> Pairing? {

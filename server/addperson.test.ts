@@ -311,7 +311,7 @@ test('add-person.sh: grants the service the home by ACL and bind (no restart), i
 test('add-person.sh: --login is refused and says how people join now', { skip: noJq }, () => {
   const r = spawnSync('bash', [ADD_SCRIPT, 'zed-test', '--login', 'zed@example.com', '--dry-run'], { encoding: 'utf8', env: { ...process.env, SKIP_SYSTEMD: '1' } });
   assert.notEqual(r.status, 0);
-  assert.match(r.stderr + r.stdout, /--login is gone.*Settings › Environments › Dreamshift network/);
+  assert.match(r.stderr + r.stdout, /--login is gone.*Settings › Environments › Add/);
 });
 
 // Step 4 of add-person.sh reads people.json, then writes it back with the new person. The service writes the same file

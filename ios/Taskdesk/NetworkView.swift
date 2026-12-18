@@ -41,7 +41,7 @@ struct NetworkSections: View {
                 Text(tr("The demo: sample chats, nothing runs."))
                 Button(tr("Leave the demo"), role: .destructive) { store.unpair(); dismiss() }
             } header: { Text(tr("Demo")) } footer: {
-                Text(tr("To use your own Dreamshift, leave the demo and connect to it: open Settings › Environments › Dreamshift network › Add a phone in Dreamshift on your computer and scan the code."))
+                Text(tr("To use your own Dreamshift, leave the demo and connect to it: open Settings › Environments › Add › Add phone in Dreamshift on your computer and scan the code."))
             }
         } else {
             // The code (or why there is none) is its own section with an anchor: the Add menu sits at the top of the

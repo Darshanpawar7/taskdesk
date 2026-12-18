@@ -236,11 +236,11 @@ const DE = {
     'Dieser Computer verbindet sich mit dem Dreamshift-Netzwerk dieses Servers, und Dreamshift öffnet sich dort statt auf {current}.',
   "This computer connects to that server's Dreamshift network, and Dreamshift opens on it.":
     'Dieser Computer verbindet sich mit dem Dreamshift-Netzwerk dieses Servers, und Dreamshift öffnet sich dort.',
-  'Only connect to a server you set up yourself, with an invite link you made in Settings › Environments › Dreamshift network or a setup you started.':
-    'Verbinde dich nur mit einem Server, den du selbst eingerichtet hast, mit einem Einladungslink aus Einstellungen › Umgebungen › Dreamshift-Netzwerk oder einer Einrichtung, die du gestartet hast.',
+  'Only connect to a server you set up yourself, with an invite link you made in Settings › Environments › Add › Add computer or a setup you started.':
+    'Verbinde dich nur mit einem Server, den du selbst eingerichtet hast, mit einem Einladungslink aus Einstellungen › Umgebungen › Hinzufügen › Computer hinzufügen oder einer Einrichtung, die du gestartet hast.',
   'Connect to {host}': 'Mit {host} verbinden',
-  'Paste the invite link of your Dreamshift server (taskdesk://join?…): the one its setup gave you, or a new one from Settings › Environments › Dreamshift network. Dreamshift starts again on it.':
-    'Füge den Einladungslink deines Dreamshift-Servers ein (taskdesk://join?…): den aus seiner Einrichtung oder einen neuen aus Einstellungen › Umgebungen › Dreamshift-Netzwerk. Dreamshift startet dann neu darauf.',
+  'Paste the invite link of your Dreamshift server (taskdesk://join?…): the one its setup gave you, or a new one from Settings › Environments › Add › Add computer. Dreamshift starts again on it.':
+    'Füge den Einladungslink deines Dreamshift-Servers ein (taskdesk://join?…): den aus seiner Einrichtung oder einen neuen aus Einstellungen › Umgebungen › Hinzufügen › Computer hinzufügen. Dreamshift startet dann neu darauf.',
   // Install Dreamshift (install.cjs)
   'Install Dreamshift': 'Dreamshift installieren',
   'Dreamshift goes into your Applications folder, starts at login and updates itself.':
@@ -275,8 +275,8 @@ const DE = {
   'The Dreamshift service on this computer is not up yet. This is normal right after you log in or on the first start.':
     'Der Dreamshift-Dienst auf diesem Computer läuft noch nicht. Das ist direkt nach der Anmeldung oder beim ersten Start normal.',
   'Connect to your Dreamshift server': 'Mit deinem Dreamshift-Server verbinden',
-  'Paste the invite link your server’s setup gave you (taskdesk://join?…). A new one: Settings › Environments › Dreamshift network on a device that is in already, or sudo taskdesk-join on the server. No server yet? Set one up below.':
-    'Füge den Einladungslink aus der Einrichtung deines Servers ein (taskdesk://join?…). Einen neuen gibt es unter Einstellungen › Umgebungen › Dreamshift-Netzwerk auf einem Gerät, das schon drin ist, oder mit sudo taskdesk-join auf dem Server. Noch kein Server? Richte unten einen ein.',
+  'Paste the invite link your server’s setup gave you (taskdesk://join?…). A new one: Settings › Environments › Add › Add computer on a device that is in already, or sudo taskdesk-join on the server. No server yet? Set one up below.':
+    'Füge den Einladungslink aus der Einrichtung deines Servers ein (taskdesk://join?…). Einen neuen gibt es unter Einstellungen › Umgebungen › Hinzufügen › Computer hinzufügen auf einem Gerät, das schon drin ist, oder mit sudo taskdesk-join auf dem Server. Noch kein Server? Richte unten einen ein.',
   'Can’t reach the Dreamshift server': 'Dreamshift-Server nicht erreichbar',
   'Your network is on, but the server does not answer over the Dreamshift network. Your chats keep running on the server.':
     'Dein Netzwerk ist an, aber der Server antwortet nicht über das Dreamshift-Netzwerk. Deine Chats laufen auf dem Server weiter.',
@@ -403,7 +403,7 @@ const DE = {
   'Your server has a problem': 'Dein Server hat ein Problem',
   'Dreamshift Cloud could not set it up. Your account page says more, and support can help.': 'Dreamshift Cloud konnte ihn nicht einrichten. Deine Kontoseite sagt mehr, und der Support kann helfen.',
   'Your server is connected already': 'Dein Server ist schon verbunden',
-  'Another device joined it first. On that device, make an invite link in Settings › Environments › Dreamshift network and open it here.': 'Ein anderes Gerät ist zuerst beigetreten. Erstelle auf diesem Gerät unter Einstellungen › Umgebungen › Dreamshift-Netzwerk einen Einladungslink und öffne ihn hier.',
+  'Another device joined it first. On that device, make an invite link in Settings › Environments › Add › Add computer and open it here.': 'Ein anderes Gerät ist zuerst beigetreten. Erstelle auf diesem Gerät unter Einstellungen › Umgebungen › Hinzufügen › Computer hinzufügen einen Einladungslink und öffne ihn hier.',
   'Connecting to your server…': 'Verbinde mit deinem Server …',
   'Your server is ready': 'Dein Server ist bereit',
   'Connect this computer to it to start.': 'Verbinde diesen Computer damit, um loszulegen.',
@@ -633,9 +633,9 @@ const ES = {
   "Connect to the Dreamshift server at {host}?": "¿Conectar al servidor de Dreamshift en {host}?",
   "This computer connects to that server's Dreamshift network, and Dreamshift opens on it instead of {current}.": "Este ordenador se conecta a la red Dreamshift de ese servidor, y Dreamshift se abre ahí en lugar de en {current}.",
   "This computer connects to that server's Dreamshift network, and Dreamshift opens on it.": "Este ordenador se conecta a la red Dreamshift de ese servidor, y Dreamshift se abre ahí.",
-  "Only connect to a server you set up yourself, with an invite link you made in Settings › Environments › Dreamshift network or a setup you started.": "Conéctate solo a un servidor que hayas configurado tú mismo, con un enlace de invitación creado en Ajustes › Entornos › Red Dreamshift o una configuración que hayas iniciado.",
+  "Only connect to a server you set up yourself, with an invite link you made in Settings › Environments › Add › Add computer or a setup you started.": "Conéctate solo a un servidor que hayas configurado tú mismo, con un enlace de invitación creado en Ajustes › Entornos › Añadir › Añadir ordenador o una configuración que hayas iniciado.",
   "Connect to {host}": "Conectar a {host}",
-  "Paste the invite link of your Dreamshift server (taskdesk://join?…): the one its setup gave you, or a new one from Settings › Environments › Dreamshift network. Dreamshift starts again on it.": "Pega el enlace de invitación de tu servidor de Dreamshift (taskdesk://join?…): el que te dio su configuración o uno nuevo desde Ajustes › Entornos › Red Dreamshift. Dreamshift volverá a iniciarse en él.",
+  "Paste the invite link of your Dreamshift server (taskdesk://join?…): the one its setup gave you, or a new one from Settings › Environments › Add › Add computer. Dreamshift starts again on it.": "Pega el enlace de invitación de tu servidor de Dreamshift (taskdesk://join?…): el que te dio su configuración o uno nuevo desde Ajustes › Entornos › Añadir › Añadir ordenador. Dreamshift volverá a iniciarse en él.",
   "Install Dreamshift": "Instalar Dreamshift",
   "Dreamshift goes into your Applications folder, starts at login and updates itself.": "Dreamshift se copiará en tu carpeta Aplicaciones, se abrirá al iniciar sesión y se actualizará solo.",
   "Install and open": "Instalar y abrir",
@@ -661,7 +661,7 @@ const ES = {
   "Starting Dreamshift…": "Iniciando Dreamshift…",
   "The Dreamshift service on this computer is not up yet. This is normal right after you log in or on the first start.": "El servicio de Dreamshift en este ordenador aún no está activo. Esto es normal justo después de iniciar sesión o en el primer arranque.",
   "Connect to your Dreamshift server": "Conectar con tu servidor de Dreamshift",
-  "Paste the invite link your server’s setup gave you (taskdesk://join?…). A new one: Settings › Environments › Dreamshift network on a device that is in already, or sudo taskdesk-join on the server. No server yet? Set one up below.": "Pega el enlace de invitación que te dio la configuración de tu servidor (taskdesk://join?…). Para uno nuevo: Ajustes › Entornos › Red Dreamshift en un dispositivo que ya esté dentro, o sudo taskdesk-join en el servidor. ¿Aún no tienes servidor? Configura uno abajo.",
+  "Paste the invite link your server’s setup gave you (taskdesk://join?…). A new one: Settings › Environments › Add › Add computer on a device that is in already, or sudo taskdesk-join on the server. No server yet? Set one up below.": "Pega el enlace de invitación que te dio la configuración de tu servidor (taskdesk://join?…). Para uno nuevo: Ajustes › Entornos › Añadir › Añadir ordenador en un dispositivo que ya esté dentro, o sudo taskdesk-join en el servidor. ¿Aún no tienes servidor? Configura uno abajo.",
   "Can’t reach the Dreamshift server": "No se puede conectar con el servidor de Dreamshift",
   "Your network is on, but the server does not answer over the Dreamshift network. Your chats keep running on the server.": "Tu red está activa, pero el servidor no responde a través de la red Dreamshift. Tus chats siguen funcionando en el servidor.",
   "Connecting to the Dreamshift network…": "Conectando a la red de Dreamshift…",
@@ -775,7 +775,7 @@ const ES = {
   "Your server has a problem": "Tu servidor tiene un problema",
   "Dreamshift Cloud could not set it up. Your account page says more, and support can help.": "Dreamshift Cloud no pudo configurarlo. En la página de tu cuenta tienes más detalles y soporte puede ayudarte.",
   "Your server is connected already": "Tu servidor ya está conectado",
-  "Another device joined it first. On that device, make an invite link in Settings › Environments › Dreamshift network and open it here.": "Otro dispositivo se unió primero. En ese dispositivo, crea un enlace de invitación en Ajustes › Entornos › Red Dreamshift y ábrelo aquí.",
+  "Another device joined it first. On that device, make an invite link in Settings › Environments › Add › Add computer and open it here.": "Otro dispositivo se unió primero. En ese dispositivo, crea un enlace de invitación en Ajustes › Entornos › Añadir › Añadir ordenador y ábrelo aquí.",
   "Connecting to your server…": "Conectando con tu servidor…",
   "Your server is ready": "Tu servidor está listo",
   "Connect this computer to it to start.": "Conecta este ordenador para empezar.",
@@ -1008,9 +1008,9 @@ const FR = {
   "Connect to the Dreamshift server at {host}?": "Se connecter au serveur Dreamshift sur {host} ?",
   "This computer connects to that server's Dreamshift network, and Dreamshift opens on it instead of {current}.": "Cet ordinateur se connecte au réseau Dreamshift de ce serveur, et Dreamshift s’ouvre dessus au lieu de {current}.",
   "This computer connects to that server's Dreamshift network, and Dreamshift opens on it.": "Cet ordinateur se connecte au réseau Dreamshift de ce serveur, et Dreamshift s’ouvre dessus.",
-  "Only connect to a server you set up yourself, with an invite link you made in Settings › Environments › Dreamshift network or a setup you started.": "Ne vous connectez qu’à un serveur que vous avez configuré vous-même, avec un lien d’invitation créé dans Paramètres › Environnements › Réseau Dreamshift ou une configuration que vous avez lancée.",
+  "Only connect to a server you set up yourself, with an invite link you made in Settings › Environments › Add › Add computer or a setup you started.": "Ne vous connectez qu’à un serveur que vous avez configuré vous-même, avec un lien d’invitation créé dans Paramètres › Environnements › Ajouter › Ajouter un ordinateur ou une configuration que vous avez lancée.",
   "Connect to {host}": "Se connecter à {host}",
-  "Paste the invite link of your Dreamshift server (taskdesk://join?…): the one its setup gave you, or a new one from Settings › Environments › Dreamshift network. Dreamshift starts again on it.": "Collez le lien d’invitation de votre serveur Dreamshift (taskdesk://join?…) : celui fourni lors de sa configuration, ou un nouveau depuis Paramètres › Environnements › Réseau Dreamshift. Dreamshift redémarrera dessus.",
+  "Paste the invite link of your Dreamshift server (taskdesk://join?…): the one its setup gave you, or a new one from Settings › Environments › Add › Add computer. Dreamshift starts again on it.": "Collez le lien d’invitation de votre serveur Dreamshift (taskdesk://join?…) : celui fourni lors de sa configuration, ou un nouveau depuis Paramètres › Environnements › Ajouter › Ajouter un ordinateur. Dreamshift redémarrera dessus.",
   "Install Dreamshift": "Installer Dreamshift",
   "Dreamshift goes into your Applications folder, starts at login and updates itself.": "Dreamshift s’installe dans votre dossier Applications, démarre à l’ouverture de session et se met à jour automatiquement.",
   "Install and open": "Installer et ouvrir",
@@ -1036,7 +1036,7 @@ const FR = {
   "Starting Dreamshift…": "Démarrage de Dreamshift…",
   "The Dreamshift service on this computer is not up yet. This is normal right after you log in or on the first start.": "Le service Dreamshift sur cet ordinateur n’est pas encore démarré. C’est normal juste après votre connexion ou au premier démarrage.",
   "Connect to your Dreamshift server": "Se connecter à votre serveur Dreamshift",
-  "Paste the invite link your server’s setup gave you (taskdesk://join?…). A new one: Settings › Environments › Dreamshift network on a device that is in already, or sudo taskdesk-join on the server. No server yet? Set one up below.": "Collez le lien d’invitation fourni lors de la configuration de votre serveur (taskdesk://join?…). Pour en obtenir un nouveau : Paramètres › Environnements › Réseau Dreamshift sur un appareil déjà connecté, ou sudo taskdesk-join sur le serveur. Pas encore de serveur ? Configurez-en un ci-dessous.",
+  "Paste the invite link your server’s setup gave you (taskdesk://join?…). A new one: Settings › Environments › Add › Add computer on a device that is in already, or sudo taskdesk-join on the server. No server yet? Set one up below.": "Collez le lien d’invitation fourni lors de la configuration de votre serveur (taskdesk://join?…). Pour en obtenir un nouveau : Paramètres › Environnements › Ajouter › Ajouter un ordinateur sur un appareil déjà connecté, ou sudo taskdesk-join sur le serveur. Pas encore de serveur ? Configurez-en un ci-dessous.",
   "Can’t reach the Dreamshift server": "Impossible de joindre le serveur Dreamshift",
   "Your network is on, but the server does not answer over the Dreamshift network. Your chats keep running on the server.": "Votre réseau est actif, mais le serveur ne répond pas via le réseau Dreamshift. Vos discussions continuent sur le serveur.",
   "Connecting to the Dreamshift network…": "Connexion au réseau Dreamshift…",
@@ -1152,7 +1152,7 @@ const FR = {
   "Your server has a problem": "Votre serveur rencontre un problème",
   "Dreamshift Cloud could not set it up. Your account page says more, and support can help.": "Dreamshift Cloud n’a pas pu le configurer. Votre page de compte en dit plus, et l’assistance peut vous aider.",
   "Your server is connected already": "Votre serveur est déjà connecté",
-  "Another device joined it first. On that device, make an invite link in Settings › Environments › Dreamshift network and open it here.": "Un autre appareil l’a rejoint en premier. Sur cet appareil, créez un lien d’invitation dans Paramètres › Environnements › Réseau Dreamshift et ouvrez-le ici.",
+  "Another device joined it first. On that device, make an invite link in Settings › Environments › Add › Add computer and open it here.": "Un autre appareil l’a rejoint en premier. Sur cet appareil, créez un lien d’invitation dans Paramètres › Environnements › Ajouter › Ajouter un ordinateur et ouvrez-le ici.",
   "Connecting to your server…": "Connexion à votre serveur…",
   "Your server is ready": "Votre serveur est prêt",
   "Connect this computer to it to start.": "Connectez-y cet ordinateur pour commencer.",

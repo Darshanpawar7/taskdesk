@@ -1034,7 +1034,7 @@ export function ServerWizard({ flow, ctx, go, jump, back, leave, warn, setWarn, 
             />
           </div>
           {joinErr && <p className="tm-note err">{joinErr}</p>}
-          <p className="tour-note">{tn('Where to find it: on a computer that already uses this server, open Settings › Environments › Dreamshift network › Add a computer. Or ask the person who set it up. On the server itself, {cmd} makes a new one.', { cmd: <code>sudo taskdesk-join</code> })}</p>
+          <p className="tour-note">{tn('Where to find it: on a computer that already uses this server, open Settings › Environments › Add › Add computer. Or ask the person who set it up. On the server itself, {cmd} makes a new one.', { cmd: <code>sudo taskdesk-join</code> })}</p>
         </form>
       ),
     };

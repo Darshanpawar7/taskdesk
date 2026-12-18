@@ -356,7 +356,7 @@
  "This page is on your Dreamshift server. Open it in the desktop app or in a browser on the server's network.": "Diese Seite ist auf deinem Dreamshift-Server. Öffne sie in der Desktop-App oder in einem Browser im Netzwerk des Servers.",
  "Not a Dreamshift network invite link.": "Kein Einladungslink des Dreamshift-Netzwerks.",
  "Cannot connect to the Dreamshift network: {error}": "Verbindung zum Dreamshift-Netzwerk nicht möglich: {error}",
- "{error} Invite links work once and for 30 minutes: make a new one in Settings › Environments › Dreamshift network › Add a phone.": "{error} Einladungslinks gelten einmal und 30 Minuten lang: Erstelle einen neuen unter Einstellungen › Umgebungen › Dreamshift-Netzwerk › Handy hinzufügen.",
+ "{error} Invite links work once and for 30 minutes: make a new one in Settings › Environments › Add › Add phone.": "{error} Einladungslinks gelten einmal und 30 Minuten lang: Erstelle einen neuen unter Einstellungen › Umgebungen › Hinzufügen › Handy hinzufügen.",
  "Could not connect": "Verbindung nicht möglich",
  "The phone's language": "Sprache des Telefons",
  "Open Dreamshift › Settings › Passwords and keys and set up website logins first.": "Öffne Dreamshift › Einstellungen › Passwörter und Schlüssel und richte zuerst Website-Logins ein.",

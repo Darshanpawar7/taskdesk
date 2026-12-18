@@ -195,7 +195,7 @@
       "PairPhone"
     ],
     "decision": "TAS-298 Tailscale removal 2026-12-17: ⇧I Phone app QR dialog stays computer-only for the Taskdesk network phone join code; phones add another phone in Settings › Environments › Taskdesk network",
-    "review": "2026-12-17: Tailscale pairing links removed (TAS-298). GET /api/mobile/pair now only returns the Dreamshift network phone join code for the computer's ⇧I QR dialog (or 409 without a server); phones add another phone via POST /api/mesh/join in Settings › Environments › Dreamshift network."
+    "review": "2026-12-17: Tailscale pairing links removed (TAS-298). GET /api/mobile/pair now only returns the Dreamshift network phone join code for the computer's ⇧I QR dialog (or 409 without a server); phones add another phone via POST /api/mesh/join in Settings › Environments › Add › Add phone."
   },
   "settings.places.disconnect-web": {
     "on": [
@@ -240,7 +240,7 @@
       "leaveDemo"
     ],
     "decision": "Previously approved in settings.actions.json at 1d3cab0e2",
-    "review": "2026-12-17 (TAS-719): the rename Taskdesk → Dreamshift changes only the name in texts on every client (labels, prompts, notifications); which devices offer, sign or approve this, and how, is unchanged."
+    "review": "2026-12-17 (TAS-719): the rename Taskdesk → Dreamshift changes only the name in texts on every client (labels, prompts, notifications); which devices offer, sign or approve this, and how, is unchanged. 2026-12-18: the demo's leave text on the iPhone now names Settings › Environments › Add › Add phone instead of the removed Dreamshift network section; the demo still exists only in the phone apps."
   },
   "settings.care.update-computer": {
     "on": [

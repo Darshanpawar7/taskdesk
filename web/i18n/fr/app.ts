@@ -365,7 +365,7 @@ export const FR_APP: Record<string, string> = {
   "Dreamshift asks to report an error to the Dreamshift team when it hits one": "Dreamshift propose de signaler une erreur à l’équipe Dreamshift lorsqu’il en rencontre une",
   "Connect phone…": "Connecter le téléphone…",
   "Add a device to the Dreamshift network…": "Ajouter un appareil au réseau Dreamshift…",
-  "This server's own network: your computers and phones join it with a code (Settings › Environments › Dreamshift network, C or P there)": "Le réseau propre à ce serveur : vos ordinateurs et téléphones le rejoignent avec un code (Paramètres › Environnements › Réseau Dreamshift, C ou P)",
+  "This server's own network: your computers and phones join it with a code (Settings › Environments › Add, C or P there)": "Le réseau propre à ce serveur : vos ordinateurs et téléphones le rejoignent avec un code (Paramètres › Environnements › Ajouter, C ou P)",
   "WhatsApp…": "WhatsApp…",
   "Add WhatsApp…": "Ajouter WhatsApp…",
   "Talk to your agent from WhatsApp": "Parlez à votre agent depuis WhatsApp",

@@ -384,7 +384,7 @@ else
   P="$STAGE/Contents/Info.plist"
   /usr/libexec/PlistBuddy -c "Set :CFBundleName Dreamshift" -c "Set :CFBundleDisplayName Dreamshift" -c "Set :CFBundleIdentifier dev.taskdesk.app" \
     -c "Set :CFBundleShortVersionString $APP_VERSION" -c "Set :CFBundleVersion $APP_VERSION" "$P"
-  # taskdesk:// links (invite links from Settings › Environments › Dreamshift network) open with this app (main.cjs, open-url),
+  # taskdesk:// links (invite links from Settings › Environments › Add) open with this app (main.cjs, open-url),
   # and dreamshift:// ones, the product's new name (electron/deeplink.cjs).
   /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" -c "Add :CFBundleURLTypes:0:CFBundleURLName string Dreamshift" \
     -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string taskdesk" \
@@ -476,7 +476,7 @@ if [ -f "$HOME/.taskdesk/chrome-extension/config.js" ] && [ -d "$ROOT/chrome-ext
     && ok "Chrome extension: updated" || warn "Chrome extension: could not update files"
 fi
 if [ "${RESTART_AT_END:-0}" = 1 ]; then "$ROOT/scripts/restart-service.sh" --detached; fi
-# A Dreamshift server's invite link (taskdesk://join?…: the end of its setup, Settings › Environments › Dreamshift network, or
+# A Dreamshift server's invite link (taskdesk://join?…: the end of its setup, Settings › Environments › Add › Add computer, or
 # `sudo taskdesk-join` on it): the app joins that server's network and opens on it. It asks once, naming the server
 # (open-url in electron/main.cjs), the same as pasting the link with File › Server › Add Server….
 JOINING=0

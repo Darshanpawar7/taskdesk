@@ -36,8 +36,8 @@ export function meshConfig(env = process.env): { control: string; target: string
 export function notAPersonText(api: boolean, mesh: boolean): string {
   if (mesh)
     return api
-      ? 'Forbidden: this device is not on this server\'s Dreamshift network as one of its people. Connect to it with an invite link from Settings › Environments › Dreamshift network on a device that is in already.'
-      : 'Forbidden: open Dreamshift in the desktop app or the phone app after connecting to this server\'s Dreamshift network with an invite link from Settings › Environments › Dreamshift network on a device that is in already.';
+      ? 'Forbidden: this device is not on this server\'s Dreamshift network as one of its people. Connect to it with an invite link from Settings › Environments › Add on a device that is in already.'
+      : 'Forbidden: open Dreamshift in the desktop app or the phone app after connecting to this server\'s Dreamshift network with an invite link from Settings › Environments › Add on a device that is in already.';
   return 'Forbidden: this server has no Dreamshift network yet. An admin sets it up (scripts/server/mesh.sh, docs/mesh.md); then people join with an invite link.';
 }
 
@@ -98,7 +98,7 @@ export type JoinResult = { ok: true; code: string; control: string; target: stri
 export async function joinCode(ctx: Ctx, kind: 'desktop' | 'phone' = 'desktop', now = Date.now()): Promise<JoinResult> {
   const cfg = meshConfig();
   if (!cfg) return { ok: false, status: 409, error: 'The Dreamshift network is not set up on this server (scripts/server/mesh.sh).' };
-  if (byAgent(ctx)) return { ok: false, status: 403, error: 'Only the person can add a device: Settings › Environments › Dreamshift network.' };
+  if (byAgent(ctx)) return { ok: false, status: 403, error: 'Only the person can add a device: Settings › Environments › Add.' };
   const user = userFor(ctx);
   if (!user) return { ok: false, status: 403, error: 'Forbidden' };
   const id = await userId(user, true);
