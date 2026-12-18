@@ -156,6 +156,12 @@ enum Demo {
                     if k % 2 == 0 { text += "```ts\nexport function load(id: string) {\n  return api.get(`/\(k)/${id}`, { cache: 'no-store' });\n}\n```\n\n" }
                     if k % 4 == 1 { text += "| Change | Before | After |\n| --- | --- | --- |\n| First load | 1.8 s | 0.9 s |\n| Memory | 210 MB | 160 MB |\n\n" }
                     text += "> Next: the migration notes for \(area)."
+                    if UserDefaults.standard.bool(forKey: "demoQuotes") {
+                        // Probe: a real chat's shape, a long message of the person and the agent's reply quoting it.
+                        let ask = "About \(area): " + String(repeating: "please check the wording of every entry, keep the links, and tell me which pull requests are missing from the list before you go on. ", count: 6)
+                        long.append(user("l\(k)q", ask))
+                        text = "[Replying to Alice's message]\n> About \(area): please check the wording of every entry\n\n" + text
+                    }
                     long.append(said("l\(k)s", text))
                     long.append(step("l\(k)e", "Edit", #"{"file_path":"/home/alice/Source/web-app/docs/release-2.5.md"}"#, "Updated", summary: "release-2.5.md"))
                     long.append(k % 3 == 0 ? user("l\(k)u", "Good. Keep it short for \(area).") : said("l\(k)n", "Section \(k + 1) of 16 is written."))

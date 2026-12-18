@@ -109,6 +109,13 @@ final class TypingPerfTests: XCTestCase {
         type(app, box, "long-busy-paged", times: 4)
     }
 
+    func test7LongBusyQuotes() {
+        // As test5, in a chat where the agent quotes the person's messages (`[Replying to …]` with a `> ` line).
+        let app = launch(["-demoBusy", "300", "-demoQuotes", "1"])
+        let box = open(app, longTitle)
+        type(app, box, "long-busy-quotes", times: 4)
+    }
+
     func test4LongIncoming() {
         // New rows at 25, 29 and 33 s after launch: while the person types.
         let app = launch(["-demoIncoming", "25"])
