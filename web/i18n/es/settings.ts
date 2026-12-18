@@ -832,6 +832,7 @@ export const ES_SETTINGS: Record<string, string> = {
   "Add phone": "Añadir móvil",
   "Add computer": "Añadir ordenador",
   "Add server": "Añadir servidor",
+  "This server has no Dreamshift network yet, so phones and other computers cannot join it, and a phone paired before no longer connects. An admin runs {cmd} once on the server (443/tcp and 3478/udp open from outside); then Add phone and Add computer show here.": "Este servidor aún no tiene red de Dreamshift: los teléfonos y otros ordenadores no pueden unirse, y un teléfono vinculado antes ya no se conecta. Un administrador ejecuta una vez {cmd} en el servidor (443/tcp y 3478/udp abiertos desde fuera); después aparecen aquí Añadir teléfono y Añadir ordenador.",
   "Add SSH environment": "Añadir entorno SSH",
   "Working · {n} chats": "Trabajando · {n} chats",
   "Working · 1 chat": "Trabajando · 1 chat",

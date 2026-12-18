@@ -24,7 +24,7 @@ import { ariaKeys } from "./keys.ts";
 import { keyAway, Embedded, Surface } from "./surface.tsx";
 import { useConfirm } from "./ConfirmDialog.tsx";
 import { isTyping, inOverlay } from "./typing.ts";
-import { serverText, useT } from "./i18n.ts";
+import { serverText, useT, useTN } from "./i18n.ts";
 import { Badge, Button, Card, CloseX, Dot, IconButton, Kbd, Notice, Skeleton, SkeletonRows } from "./ui.tsx";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogOverlay, DialogPortal, DialogTitle } from "./components/ui/dialog.tsx";
 import { Input } from "./components/ui/input.tsx";
@@ -38,6 +38,8 @@ type EnvUiAction = EnvAction | "rename";
 const inElectron = navigator.userAgent.includes("Electron");
 const onPhone = /iPhone|Android/.test(navigator.userAgent);
 const KIND_ICON: Record<EnvKind, () => ReactNode> = { server: () => <I.server />, computer: () => <I.laptop />, phone: () => <I.phone />, ssh: () => <I.console /> };
+/** The one command that sets up a server's Dreamshift network (docs/deploy.md, docs/mesh.md). */
+const MESH_SETUP = "sudo /opt/taskdesk-deploy/scripts/server/mesh.sh";
 const ADD_KEYS: Record<AddKind, string> = { phone: "P", computer: "C", server: "S", ssh: "A" };
 
 export function EnvironmentsPage({ flash, servers, mesh, places: placesOn, serverMode, hubName, onPairPhone, placement }: {
@@ -55,6 +57,7 @@ export function EnvironmentsPage({ flash, servers, mesh, places: placesOn, serve
   placement?: ReactNode;
 }) {
   const tr = useT();
+  const tn = useTN();
   const admin = amAdmin();
   const { places, reload, setPlaces } = usePlaces();
   const [meshDevices, setMeshDevices] = useState<MeshDevice[]>([]);
@@ -287,6 +290,15 @@ export function EnvironmentsPage({ flash, servers, mesh, places: placesOn, serve
         <span className="mrow-fill" />
         <AddMenu can={can} busy={!!joiner.working} onAdd={add} />
       </div>
+      {serverMode && !mesh && (
+        // Without the server's own network nobody can join: Add phone and Add computer are not in the Add menu, and
+        // phones paired before (over Tailscale, gone since TAS-298) no longer reach the server. Say why and how.
+        <Notice tone="warn" inline className="env-no-mesh">
+          {tn("This server has no Dreamshift network yet, so phones and other computers cannot join it, and a phone paired before no longer connects. An admin runs {cmd} once on the server (443/tcp and 3478/udp open from outside); then Add phone and Add computer show here.", {
+            cmd: <code className="mono">{MESH_SETUP}</code>,
+          })}
+        </Notice>
+      )}
       {joiner.join && <JoinBox join={joiner.join} flash={flash} onClose={joiner.close} />}
       {sshForm && <SshForm onClose={() => setSshForm(false)} onAdded={(p) => (reload(), setSshForm(false), p.status.ok ? flash(tr("Added {name}.", { name: p.name })) : setError(`${p.name}: ${p.status.error}`))} />}
       {(error || joiner.error) && (
