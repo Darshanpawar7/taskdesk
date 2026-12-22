@@ -62,6 +62,36 @@ test('message: names, numbers and arrows keep their _, # and >; only Markdown ma
   assert.equal(done.body, 'Done: Shipped the parse_date fix Sign in again');
 });
 
+test('a chat that failed says why, also with the offer to report the error behind it', async () => {
+  const { addEvent, createTask, getTask, updateTask } = await import('./store.ts');
+  const { offerReport } = await import('./bugreport.ts');
+  const { previewOf } = await import('./push.ts');
+  const t = createTask({ prompt: 'Fix login', cwd: '/tmp', model: 'opus' });
+  // As a failed turn ends (runner.ts settleTurn); the push goes out 2 s later.
+  addEvent(t.id, { kind: 'error', text: 'TypeError: `user_id` is undefined' });
+  updateTask(t.id, { status: 'input', pending: 'error' });
+  assert.equal(offerReport(t.id, 'error', 'TypeError: `user_id` is undefined').ok, true);
+  assert.equal(message(getTask(t.id)!).body, 'Error: TypeError: user_id is undefined');
+  assert.equal(previewOf(getTask(t.id)!), 'TypeError: user_id is undefined', 'the row in the phone list');
+});
+
+test('message: a suggestion of Dreamshift does not hide the done summary in front of it', () => {
+  const task = { ...base, id: 't', title: 'Fix login', owner: undefined, pending: 'done', asking: true };
+  const done = { id: 'd', at: 1, kind: 'done', summary: 'Login works again.' };
+  const split = { id: 's', at: 2, kind: 'ask', question: 'Split this chat?', options: [{ label: 'Split' }], links: [], commands: [], proposal: { kind: 'split' } };
+  assert.equal(message(task as never, [done, split] as never).body, 'Done: Login works again.');
+});
+
+test('message: a waiting suggestion is still the text, and a question is the card that still waits', () => {
+  const task = { ...base, id: 't', title: 'Fix login', owner: undefined };
+  const card = (id: string, question: string, extra: object = {}) => ({ id, at: 2, kind: 'ask', question, options: [{ label: 'Postgres' }], links: [], commands: [], ...extra });
+  assert.equal(message(task as never, [card('s', 'Split this chat?', { proposal: { kind: 'split' } })] as never).body, 'Split this chat?');
+  // The agent asked, then a Mac command got a card of its own and ran: the button answers the question, so the text is it.
+  const asks = [card('a', 'Which database?'), card('m', 'Run this on your Mac?', { proposal: { kind: 'mac' }, answered: true })] as never;
+  assert.equal(message(task as never, asks).body, 'Which database?');
+  assert.deepEqual(cardOf({ pending: 'ask' } as never, asks), { kind: 'ask', askId: 'a', answer: 'Postgres', answerLabel: 'Postgres' });
+});
+
 test('devices: one entry per token, each person gets only theirs', () => {
   const tok = (c: string) => c.repeat(64);
   registerDevice({ token: tok('a'), name: 'iPhone' }, 'ann');
