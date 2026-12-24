@@ -310,20 +310,21 @@ const WHY: Record<string, string> = {
  *  through it before its prefix, while its heading still starts the line. */
 const plain = (t: string) => t.split('\n').map((l) => noMarks(l.replace(/^\s*(?:>\s*|#{1,6}(?:\s+|$))*/, ''))).join(' ');
 
-/** The text of a notification: the open question, the done summary or the error, else why the task waits. */
+/** The text of a notification: the open question or the done summary, else why the task waits. */
 export function message(task: Task, events = getEvents(task.id)): { title: string; body: string } {
-  // A card Dreamshift suggests by itself (isSuggestion) never takes the place of the error or the done card in front of
-  // it: the offer to report an error comes right behind that error (bugreport.ts offerReport).
-  const last = events.findLast((e) => (e.kind === 'ask' && !isTakeover(e) && !isSuggestion(e)) || e.kind === 'done' || e.kind === 'error');
-  // The card that waits, the one `cardOf` puts the buttons on: a newer card may already be answered while it waits.
-  const open = events.findLast((e) => e.kind === 'ask' && !e.answered && !e.closed && !e.deciding && !isTakeover(e));
-  const ask = open ?? last;
+  const last = [...events].reverse().find((e) => (e.kind === 'ask' && !isTakeover(e)) || e.kind === 'done' || e.kind === 'error');
+  // The done and the error line pass over a card Dreamshift suggests by itself (isSuggestion): the offer to report an
+  // error comes right behind that error (bugreport.ts offerReport) and would take its place.
+  const ended = events.findLast((e) => (e.kind === 'ask' && !isTakeover(e) && !isSuggestion(e)) || e.kind === 'done' || e.kind === 'error');
   let body = WHY[task.pending ?? ''] ?? 'Needs you';
-  if (task.pending === 'ask' && ask?.kind === 'ask') body = ask.approval && !ask.answered && !ask.closed ? `${ask.approval.label ?? ask.question} waits for your passkey` : ask.question;
-  else if (task.pending === 'done' && last?.kind === 'done') body = `Done: ${plain(last.summary)}`;
-  else if (task.pending === 'error' && last?.kind === 'error') body = `Error: ${plain(last.text)}`;
-  // A card while the agent goes on working (a split proposal, a Mac command): its question.
-  else if (task.asking && task.status === 'working' && open?.kind === 'ask') body = open.question;
+  if (task.pending === 'ask' && last?.kind === 'ask') body = last.approval && !last.answered && !last.closed ? `${last.approval.label ?? last.question} waits for your passkey` : last.question;
+  else if (task.pending === 'done' && ended?.kind === 'done') body = `Done: ${plain(ended.summary)}`;
+  else if (task.pending === 'error' && ended?.kind === 'error') body = `Error: ${plain(ended.text)}`;
+  else if (task.asking && task.status === 'working') {
+    // A card while the agent goes on working (a split proposal, a Mac command): its question.
+    const open = [...events].reverse().find((e) => e.kind === 'ask' && !e.answered && !e.closed && !isTakeover(e));
+    if (open?.kind === 'ask') body = open.question;
+  }
   // A decision stack that waits (stack.ts), with no question card in front of it: how many decisions wait.
   const openAsk = events.some((e) => e.kind === 'ask' && !e.answered && !e.closed && !e.hidden && !isTakeover(e));
   const stack = !openAsk ? events.findLast((e) => e.kind === 'stack' && !e.hidden && stackWaits(e)) : undefined;
